@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Cold Case / Ice Trace 案件库数据契约",
+  "description": "web/play/cases.json 与 web/play/cases_data.js 必须共同满足的最小结构约定。tests/test_project.py 直接读取本文件的 required 字段做无第三方依赖校验。",
+  "type": "object",
+  "required": ["cases"],
+  "properties": {
+    "cases": {
+      "type": "object",
+      "description": "键为 world_id，值为该世界的案件数组",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "$ref": "#/definitions/case" }
+      }
+    }
+  },
+  "definitions": {
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "world_id",
+        "culprit",
+        "clock",
+        "nodes",
+        "suspects",
+        "evidence",
+        "testimony",
+        "timeline",
+        "board"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "minLength": 1 },
+        "world_id": { "type": "string", "minLength": 1 },
+        "culprit": { "type": "string" },
+        "clock": { "type": "object" },
+        "nodes": { "type": "array" },
+        "suspects": { "type": "array" },
+        "evidence": { "type": "array" },
+        "testimony": { "type": "array" },
+        "timeline": { "type": "array" },
+        "board": { "type": "object" },
+        "endings": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

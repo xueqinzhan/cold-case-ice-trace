@@ -8,3 +8,13 @@ desktop.ini
 .idea/
 .vscode/
 *.log
+
+# Python (维护脚本与 unittest 产物)
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+.coverage
+build/
+dist/
