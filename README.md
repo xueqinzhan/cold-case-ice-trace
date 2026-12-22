@@ -42,7 +42,7 @@ python -m http.server 4173 --bind 127.0.0.1 --directory web/play
 python -m unittest discover -s tests -v
 ```
 
-一条命令跑全量回归（当前 10 个用例，全部通过），覆盖：
+一条命令跑全量回归（当前 11 个用例，全部通过），覆盖：
 
 - `web/play/cases.json` 是否满足 `schema/cases.schema.json` 数据契约；
 - `web/play/cases_data.js` 内联副本与唯一数据源是否一致；
@@ -74,6 +74,8 @@ schema/cases.schema.json  案件库机器可读数据契约
 tests/                    标准库 unittest 回归测试套件
 docs/CONTRACT.md          接口与数据契约说明
 docs/EVIDENCE.md          5阶段证据链与 A1—A8 作业对照
+docs/evidence/ai-sessions/ AI 会话归档规范、会话索引与精简时间线
+scripts/export_qoder_session.py  Qoder CN 会话只读导出器
 AGENTS.md / PRD.md        上下文控制面 / 意图与验收契约
 CONTRIBUTING.md           协作与贡献指南
 bake_voices.py 等         根目录维护脚本（语音烘焙、分段、本地缓存服务）

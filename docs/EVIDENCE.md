@@ -45,3 +45,13 @@ python -m unittest discover -s tests -v  # 回归测试全绿证据
 ## 4. 故障与待补做项
 
 外部网络或 AI 服务异常时切换离线微实验/本地规则检查；真实 AI 协作环节记为「待补做项」，**严禁虚构记录**。建议在 `docs/evidence/` 下按周次归档真实材料，并用原子提交纳入版本管理。
+
+## 5. AI 会话记录的证据化归档
+
+本项目开发过程的 AI 对话保存在本机 Qoder CN 会话数据（`.jsonl` + 任务清单 + 文件快照），不是 `.lingma` 中那份无关项目的加密会话。归档工具与规范：
+
+- 导出脚本：`scripts/export_qoder_session.py`（只读、脱敏、生成会话索引与精简时间线）
+- 归档规范：完整路径、5 阶段映射、文件命名模板、脱敏清单与提交命令见 `docs/evidence/ai-sessions/README.md`
+- 已生成的定位材料：`docs/evidence/ai-sessions/session-d5031123-index.md`（会话概览 + 21 个任务清单）与 `session-d5031123-transcript.md`
+
+**课程明确摒弃按对话长度评分**：不要把原始 12.7MB 会话整包入库，也不要把自动生成的索引/时间线当作证据正文。应人工摘录与关键工程决策相关的片段，按 `<A编号>-<主题>-<日期>.md` 归档，并在文件中写明关联 Issue、提交 hash 与测试输出，用原子提交纳入版本管理。
