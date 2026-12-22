@@ -191,5 +191,59 @@ class TestDeliverables(unittest.TestCase):
         self.assertTrue((ROOT / "docs" / "evidence" / "ai-sessions" / "README.md").is_file())
 
 
+class TestEvidencePack(unittest.TestCase):
+    """守护 A1—A8 证据归档的结构完整性与脱敏红线。"""
+
+    PACK = [
+        "A1-run-and-contract-2026-10-20.md",
+        "A2-diff-and-restore-2026-10-20.md",
+        "A3-two-options-tradeoff-2026-11-13.md",
+        "A4-contract-and-handoff-2026-11-13.md",
+        "A5-scope-control-and-regression-2026-11-13.md",
+        "A6-milestones-and-open-collab-2026-11-14.md",
+        "A7-retrospective-objective-data.md",
+        "A8-final-package-2026-12-22.md",
+        "FIVE-STAGE-MAP.md",
+        "DEPENDENCY-LICENSE-AUDIT.md",
+        "PLATFORM-CHECKLIST.md",
+    ]
+    METADATA = ["对应作业", "5 阶段", "关联 Issue", "关联提交", "工具与模型",
+                "摘录理由", "脱敏", "待本人归档"]
+
+    def test_evidence_pack_files_present(self):
+        """正常：11 份归档文件齐备且非空。"""
+        for name in self.PACK:
+            path = ROOT / "docs" / "evidence" / name
+            self.assertTrue(path.is_file(), "缺少归档 " + name)
+            self.assertGreater(path.stat().st_size, 200, name + " 内容过少")
+
+    def test_a_files_carry_metadata_and_honest_placeholders(self):
+        """正常/边界：A1—A8 每份都带可核查元数据，主观项留待本人填写。"""
+        for name in self.PACK[:8]:
+            text = (ROOT / "docs" / "evidence" / name).read_text(encoding="utf-8")
+            for field in self.METADATA[:7]:
+                self.assertIn(field, text, name + " 缺少元数据 " + field)
+            self.assertIn("[待本人填写", text, name + " 未标注待本人填写项")
+
+    def test_evidence_pack_is_redacted(self):
+        """异常/边界：公开仓库的归档不得残留本机用户名与凭据。"""
+        for name in self.PACK:
+            text = (ROOT / "docs" / "evidence" / name).read_text(encoding="utf-8")
+            for leaked in ("C:/Users/zhaox", "/c/Users/zhaox", "ghp_", "github_pat_"):
+                self.assertNotIn(leaked, text, name + " 疑似泄露 " + leaked)
+
+    def test_evidence_pack_generator_compiles(self):
+        """守护：证据包生成器可编译，保证归档可复现。"""
+        script = ROOT / "scripts" / "build_evidence_pack.py"
+        self.assertTrue(script.is_file())
+        compile(script.read_text(encoding="utf-8"), str(script), "exec")
+
+    def test_platform_checklist_records_real_issues(self):
+        """正常：平台清单登记真实 Issue / PR 编号与核查命令。"""
+        text = (ROOT / "docs" / "evidence" / "PLATFORM-CHECKLIST.md").read_text(encoding="utf-8")
+        for marker in ("#1", "#6", "Milestone", "git tag -l -n"):
+            self.assertIn(marker, text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
