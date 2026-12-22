@@ -183,6 +183,13 @@ class TestDeliverables(unittest.TestCase):
         for rule in ("__pycache__/", "*.pyc"):
             self.assertIn(rule, ignore)
 
+    def test_evidence_export_tool_and_guide_present(self):
+        """守护：AI 会话归档工具与规范齐备且脚本语法正确。"""
+        script = ROOT / "scripts" / "export_qoder_session.py"
+        self.assertTrue(script.is_file(), "缺少会话导出脚本")
+        compile(script.read_text(encoding="utf-8"), str(script), "exec")
+        self.assertTrue((ROOT / "docs" / "evidence" / "ai-sessions" / "README.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
