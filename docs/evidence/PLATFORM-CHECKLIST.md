@@ -1,6 +1,6 @@
 # 平台协作记录清单（Issue / Milestone / PR / 标签）
 
-> 由 `scripts/build_evidence_pack.py` 生成；平台数据读取自 GitHub 公开 API（只读、无需凭据），生成时间 2026-12-22T23:58:30+08:00。
+> 由 `scripts/build_evidence_pack.py` 生成；平台数据读取自 GitHub 公开 API（只读、无需凭据）。
 > 平台侧记录必须真实产生；本文件只登记可核查的编号与命令，不代写同伴评审意见。
 
 ## 1. 分支
@@ -16,7 +16,7 @@
 ## 2. 版本标签（生成时快照，最终以 `git tag -l -n` 为准）
 
 ```
-（生成时尚无标签）
+v1.0.0-rc1      v1.0.0-rc1: 候选交付（GZ-006 第12周）
 ```
 
 ## 3. Milestone（公开 API 真实记录）

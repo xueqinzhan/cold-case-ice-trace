@@ -145,7 +145,7 @@ def head(title: str, assignment: str, stage: str, commits, reason: str, session_
         "# " + title,
         "",
         "> 由 `scripts/build_evidence_pack.py` 从真实会话与真实 Git 历史生成；"
-        "生成时间 " + datetime.now().astimezone().isoformat(timespec="seconds") + "。",
+        "数据源：会话 `" + session_id + "` 与 `git log main`（重跑可复现）。",
         "> **本文件只承载可核查的事实**。凡涉及主观判断、同伴参与、平台评审的内容均标注 `[待本人填写]`，",
         "> 课程标准明确禁止虚构记录代替实操，请勿用事后补写的叙述替换真实过程产物。",
         "",
@@ -525,8 +525,7 @@ def main() -> int:
     L = ["# 第三方依赖与开源许可证兼容排查", "",
          "> 对应 A6（第12周）「排查第三方依赖的开源许可证兼容性」与课程标准",
          "> 「主流开源许可证的权利与义务；第三方依赖合规与安全漏洞防范」。",
-         "> 由 `scripts/build_evidence_pack.py` 基于仓库真实文件扫描生成；"
-         "生成时间 " + datetime.now().astimezone().isoformat(timespec="seconds") + "。", "",
+         "> 由 `scripts/build_evidence_pack.py` 基于仓库真实文件扫描生成（重跑可复现）。", "",
          "## 1. 运行时依赖", "",
          "- 站点与试玩版：语义化 HTML / CSS / 原生 JavaScript，**无框架、无 npm 包、无 CDN 外链**。",
          "- 无服务端 API、无环境变量、无密钥配置；`file://` 直开可用。",
@@ -564,8 +563,7 @@ def main() -> int:
     milestones_api = public_api("milestones?state=all&per_page=100")
 
     L = ["# 平台协作记录清单（Issue / Milestone / PR / 标签）", "",
-         "> 由 `scripts/build_evidence_pack.py` 生成；平台数据读取自 GitHub 公开 API（只读、无需凭据），"
-         "生成时间 " + datetime.now().astimezone().isoformat(timespec="seconds") + "。",
+         "> 由 `scripts/build_evidence_pack.py` 生成；平台数据读取自 GitHub 公开 API（只读、无需凭据）。",
          "> 平台侧记录必须真实产生；本文件只登记可核查的编号与命令，不代写同伴评审意见。", "",
          "## 1. 分支", "", "```", git("branch", "-a").strip(), "```", "",
          "## 2. 版本标签（生成时快照，最终以 `git tag -l -n` 为准）", "",
