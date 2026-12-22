@@ -43,7 +43,7 @@ python scripts/export_qoder_session.py --session <同上> --out docs/evidence/ai
 
 ## 4. 归档文件规范
 
-放在 `docs/evidence/ai-sessions/`，命名 `<A编号>-<主题>-<日期>.md`，截图同名 `.png`。每份文件开头写清元数据：
+放在 `docs/evidence/`，命名 `<A编号>-<主题>-<日期>.md`，截图同名 `.png`。**事实部分已由 `scripts/build_evidence_pack.py` 从真实会话与 Git 历史自动生成**（见 `docs/EVIDENCE.md` 第 6 节）；人工只需在标注 `[待本人填写]` 的栏目补真实过程产物，不要改写自动生成的摘录。每份文件开头写清元数据：
 
 ```markdown
 # A5 · 范围控制与差异审查记录（2026-11-13）
@@ -66,15 +66,15 @@ python scripts/export_qoder_session.py --session <同上> --out docs/evidence/ai
 ## 5. 提交步骤
 
 ```bash
-git switch -c feat/issue-12-evidence-a5
-# 人工摘录对话片段写入 docs/evidence/ai-sessions/A5-...md，必要时附截图
-git add docs/evidence/ai-sessions/A5-...md docs/evidence/ai-sessions/A5-...png
-git commit -m "docs: 归档 A5 AI方案与人类审查记录（关联 #12）"
-git push -u origin feat/issue-12-evidence-a5
+git switch -c feat/issue-3-evidence-a5
+# 在 docs/evidence/A5-...md 的 [待本人填写] 栏目补真实记录，必要时附同名 .png
+git add docs/evidence/A5-scope-control-and-regression-2026-11-13.md
+git commit -m "docs: 补齐 A5 范围控制与评审记录（关联 #3）"
+git push -u origin feat/issue-3-evidence-a5
 # 在 GitHub 开 PR，描述里引用证据文件与对应 commit hash，请同伴评审后合入
 ```
 
-要求：一个证据文件 = 一次原子提交；提交信息关联 Issue 与 A 编号；PR 描述把「对话 → diff → 测试输出 → 提交」串起来。
+要求：一个证据文件 = 一次原子提交；提交信息关联 Issue（真实编号见 `PLATFORM-CHECKLIST.md`）与 A 编号；PR 描述把「对话 → diff → 测试输出 → 提交」串起来。
 
 ## 6. 脱敏与「不要交什么」
 

@@ -55,3 +55,22 @@ python -m unittest discover -s tests -v  # 回归测试全绿证据
 - 已生成的定位材料：`docs/evidence/ai-sessions/session-d5031123-index.md`（会话概览 + 21 个任务清单）与 `session-d5031123-transcript.md`
 
 **课程明确摒弃按对话长度评分**：不要把原始 12.7MB 会话整包入库，也不要把自动生成的索引/时间线当作证据正文。应人工摘录与关键工程决策相关的片段，按 `<A编号>-<主题>-<日期>.md` 归档，并在文件中写明关联 Issue、提交 hash 与测试输出，用原子提交纳入版本管理。
+
+## 6. 已归档的事实部分与边界
+
+`scripts/build_evidence_pack.py` 从真实会话 `.jsonl`、`tasks/*.json` 与 `git log`/`git show --numstat` 生成 11 份归档，**只写可核查事实**（会话行号、时间戳、工具调用名、提交 hash、提交信息原文、diff 规模、测试命令），可重复运行复现：
+
+```bash
+python scripts/build_evidence_pack.py   # 默认读本机 Qoder CN 会话；可用 --session/--tasks 指定
+```
+
+| 文件 | 对应 |
+| --- | --- |
+| `A1`—`A8`（各一份） | 八项过程性作业，头部写明关联 Issue、关联提交、5 阶段、脱敏说明 |
+| `FIVE-STAGE-MAP.md` | 5 阶段 → 真实证据载体 → 核查命令总表 |
+| `DEPENDENCY-LICENSE-AUDIT.md` | 第三方依赖与 MIT 许可证兼容排查结论 |
+| `PLATFORM-CHECKLIST.md` | Milestone / Issue / PR / 标签的真实平台记录与编号 |
+
+真实平台记录：Milestone `#1`、Issue `#1`—`#8`、PR `#6`（PR 描述串联「对话 → diff → 测试输出 → 提交」）、标签 `v1.0.0-rc1` 与 `v1.0.0`。
+
+**边界不变**：凡涉及主观判断、同伴参与、平台评审的栏目均标注 `[待本人填写]`，包括个人改动解释、同伴试用/盲测反馈、`git restore --worktree` 受控恢复实操、MR ≥2 处实质评审意见、A7 主观复盘与改进、最终归档包。课程标准禁止虚构记录代替实操，请勿用事后补写的叙述替换真实过程产物。

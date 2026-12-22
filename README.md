@@ -42,16 +42,18 @@ python -m http.server 4173 --bind 127.0.0.1 --directory web/play
 python -m unittest discover -s tests -v
 ```
 
-一条命令跑全量回归（当前 11 个用例，全部通过），覆盖：
+一条命令跑全量回归（当前 16 个用例，全部通过），覆盖：
 
 - `web/play/cases.json` 是否满足 `schema/cases.schema.json` 数据契约；
 - `web/play/cases_data.js` 内联副本与唯一数据源是否一致；
 - `web/play/voice_manifest.js` 的每条语音引用是否指向真实 MP3；
 - 两个入口页的本地 `src` / `href` 引用是否悬空；
-- 根目录 Python 维护脚本是否可编译、关键交付文档是否齐备；
+- 根目录 Python 维护脚本、会话导出器与证据包生成器是否可编译；
+- 关键交付文档、A1—A8 证据归档结构与脱敏红线是否齐备；
 - 异常与边界输入（空值、缺失字段、非法 JSON 结构、悬空引用）是否被校验函数拒绝。
 
-详细契约见 `docs/CONTRACT.md`，5 阶段协同证据链与作业对照见 `docs/EVIDENCE.md`。
+详细契约见 `docs/CONTRACT.md`，5 阶段协同证据链与作业对照见 `docs/EVIDENCE.md`，
+A1—A8 归档与复盘数据见 `docs/evidence/`（总表 `FIVE-STAGE-MAP.md`）。
 
 ## 三不原则（范围边界声明）
 
@@ -74,8 +76,10 @@ schema/cases.schema.json  案件库机器可读数据契约
 tests/                    标准库 unittest 回归测试套件
 docs/CONTRACT.md          接口与数据契约说明
 docs/EVIDENCE.md          5阶段证据链与 A1—A8 作业对照
+docs/evidence/             A1—A8 证据归档、5阶段映射、许可排查、平台清单
 docs/evidence/ai-sessions/ AI 会话归档规范、会话索引与精简时间线
 scripts/export_qoder_session.py  Qoder CN 会话只读导出器
+scripts/build_evidence_pack.py   基于真实会话与 Git 历史生成证据归档
 AGENTS.md / PRD.md        上下文控制面 / 意图与验收契约
 CONTRIBUTING.md           协作与贡献指南
 bake_voices.py 等         根目录维护脚本（语音烘焙、分段、本地缓存服务）
