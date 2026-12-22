@@ -15,7 +15,7 @@
 
 - `world_id` 必须与所在 `cases` 的键一致；`id` 在同一世界内不重复。
 - 字段命名统一使用现有 snake_case（如 `world_id`），禁止出现 `worldId` 之类的混用，避免类似 `userId` / `user_id` 的静默不一致。
-- 数组类字段（`suspects`、`evidence`、`testimony`、`timeline`、`board`、`nodes`）保持数组类型；`clock`、`endings` 保持对象类型。
+- 数组类字段（`suspects`、`evidence`、`testimony`、`timeline`、`nodes`）保持数组类型；`clock`、`board`、`endings` 保持对象类型（`board` 为推理板配置对象，不是数组）。
 
 ## 2. 离线副本契约
 

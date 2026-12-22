@@ -43,7 +43,7 @@
         "evidence": { "type": "array" },
         "testimony": { "type": "array" },
         "timeline": { "type": "array" },
-        "board": { "type": "array" },
+        "board": { "type": "object" },
         "endings": { "type": "object" }
       },
       "additionalProperties": true
