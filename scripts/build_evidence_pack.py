@@ -26,12 +26,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "docs" / "evidence"
 
-DEFAULT_SESSION = Path(
-    "C:/Users/zhaox/.qoder-cn/projects/"
-    "C--Users-zhaox-Documents-Qoder-2026-10-20-d5031123/"
-    "d5031123-d02f-4434-8437-0bb7439c9282.jsonl"
-)
-DEFAULT_TASKS = Path("C:/Users/zhaox/.qoder-cn/tasks/d5031123-d02f-4434-8437-0bb7439c9282")
+# 默认从本机用户主目录推导，公开仓库不写死个人目录名；可用 --session / --tasks 覆盖
+_QODER = Path.home() / ".qoder-cn"
+_SID = "d5031123-d02f-4434-8437-0bb7439c9282"
+_candidates = sorted((_QODER / "projects").glob("*/" + _SID + ".jsonl"))
+DEFAULT_SESSION = _candidates[0] if _candidates else _QODER / "projects" / (_SID + ".jsonl")
+DEFAULT_TASKS = _QODER / "tasks" / _SID
 
 REDACTIONS = [
     (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[REDACTED_EMAIL]"),
@@ -52,9 +52,13 @@ def redact(text: str) -> str:
     for pattern, replacement in REDACTIONS:
         text = pattern.sub(replacement, text)
     # 去掉本机绝对路径中的用户名（公开仓库不留个人目录名）
-    text = re.sub(r"C:/Users/[^/\\\s\"']+", "C:/Users/<user>", text)
-    text = re.sub(r"C:\\\\Users\\\\[^/\\\s\"']+", "C:\\\\Users\\\\<user>", text)
-    text = re.sub(r"/c/Users/[^/\\\s\"']+", "/c/Users/<user>", text)
+    text = re.sub(r"C:/Users/[^/\\\s\"']+", lambda m: "C:/Users/<user>", text)
+    text = re.sub(r"C:\\Users\\[^/\\\s\"']+", lambda m: "C:" + "\\Users\\<user>", text)
+    text = re.sub(r"/c/Users/[^/\\\s\"']+", lambda m: "/c/Users/<user>", text)
+    # Qoder 项目目录名内含用户名（C--Users-<user>-Documents-...），同样脱敏
+    _home = Path.home().name
+    if _home:
+        text = text.replace("Users-" + _home, "Users-<user>")
     return text
 
 
@@ -221,6 +225,12 @@ def main() -> int:
     def emit(name: str, lines: list):
         (EVIDENCE / name).write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
         written.append(name)
+
+    def emit_if_absent(name: str, lines: list):
+        """主观复盘由本人撰写：生成器只建空模板，绝不覆盖已填写的真实内容。"""
+        path = EVIDENCE / name
+        if not path.is_file():
+            path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
     # ---------- A1 ----------
     c1 = next((c for c in commits if "Add Cold Case" in c["subject"]), None)
@@ -465,13 +475,31 @@ def main() -> int:
           "- 现仓库回归套件 11 个用例全绿；首版契约错误由回归测试判红后按实测修正（未放宽断言）。",
           "- 真实故障与修复提交：`Re-trigger Pages deploy: previous run hit a transient artifact lookup failure`。",
           "- 精确「测试修复率」需用 `git log -S` / CI 记录统计，此处不估算、不编造。",
-          "", "## 6. 待本人撰写（课程明确要求「反思与改进明确」）", "",
-          "- 关键工程决策的主观取舍与失败尝试：" + TODO,
-          "- 人机分工效率反思与后续改进：" + TODO,
+          "", "## 6. 主观复盘（本人撰写，独立文件，本生成器不覆盖）", "",
+          "- 关键工程决策的主观取舍、失败尝试、人机分工反思与后续改进：见 `A7-retrospective-subjective.md`",
+          "- 本人确认与补充：" + TODO,
           "", "## 7. 核查命令", "",
           "```bash", "git log --graph --oneline --decorate", "git log --numstat --format='%h %s' main | head -80",
           "git log -S '<keyword>' --oneline", "python -m unittest discover -s tests -v", "```", ""]
     emit("A7-retrospective-objective-data.md", L)
+    emit_if_absent("A7-retrospective-subjective.md", [
+        "# A7 · AI 协同工程复盘（主观反思部分）", "",
+        "> 由本人基于真实过程材料撰写；AI 只协助组织文字与核对出处，禁止虚构记录代替实操。",
+        "> 本文件由 `scripts/build_evidence_pack.py` 首次创建模板后**不再覆盖**，可安全手工填写。", "",
+        "- 对应作业：A7（第13周，6分）", "- 5 阶段：1—5 全链复盘", "- 关联 Issue：#5",
+        "- 关联提交：见 `git log -- docs/evidence/A7-retrospective-subjective.md`",
+        "- 工具与模型：Qoder CN（会话 `d5031123`）；仓库协作用 Git / GitHub",
+        "- 会话时间范围：2026-10-20 07:56 → 2026-11-13 22:51", "",
+        "## 1. 关键工程决策与取舍", "",
+        "[待本人填写：结合 `A7-retrospective-objective-data.md` 第4节提交理由与 A3/A5 归档，"
+        "逐条写清当时的取舍，并附会话行号或提交 hash]", "",
+        "## 2. 失败尝试与返工", "",
+        "[待本人填写：此栏需真实过程产物，课程标准禁止虚构记录代替实操]", "",
+        "## 3. 人机分工效率反思", "",
+        "[待本人填写：此栏需真实过程产物，课程标准禁止虚构记录代替实操]", "",
+        "## 4. 后续改进项", "",
+        "[待本人填写：此栏需真实过程产物，课程标准禁止虚构记录代替实操]", "",
+    ])
 
     # ---------- A8 ----------
     L = head("A8 · 终期工程封包（2026-12-22）", "A8（第13周，6分）",
@@ -483,14 +511,14 @@ def main() -> int:
           "- 目录划分：`web/` 站点、`web/play/` 试玩版、`schema/` 契约、`tests/` 回归、",
           "  `docs/` 文档与证据、`scripts/` 归档工具、`marketing/` 与 `vibe_images/` 素材。",
           "", "## 2. 完整测试全绿", "",
-          "```", "python -m unittest discover -s tests -v", "→ Ran 11 tests … OK", "```",
+          "```", "python -m unittest discover -s tests -v", "→ OK（全绿，用例数随守护用例递增）", "```",
           "",
           "## 3. 版本标签与工程归档包", "",
           "- 真实标签见 `PLATFORM-CHECKLIST.md` 与 `git tag -l`；归档包生成命令：",
           "", "```bash", "git archive --format=zip --output=cold-case-ice-trace-v1.0.0.zip v1.0.0", "```",
           "", "## 4. 关键工程决策说明（有据可查）", "",
           "- 5 阶段证据链与 A1—A8 对照：`docs/EVIDENCE.md`",
-          "- 客观复盘数据：`A7-retrospective-objective-data.md`",
+          "- 客观复盘数据：`A7-retrospective-objective-data.md`；主观取舍与反思：`A7-retrospective-subjective.md`",
           "- 带理由的原子提交：见 A7 第 4 节（提交信息原文）",
           "", "## 5. 待本人完成", "",
           "- 生成并归档最终工程包（上方命令）：" + TODO,

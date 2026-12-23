@@ -20,7 +20,7 @@
 | 1 | 搭建《冷案冰痕》产品介绍页 | completed | 在 web/ 目录下用静态 HTML/CSS/JS 实现单页游戏介绍站：主视觉、案件故事、玩法特色、人物、影像画廊、发售信息与页脚。 |
 | 2 | 本地预览并验证页面 | completed | 启动本地静态服务器，确认页面、资源、交互脚本正常加载。 |
 | 3 | 准备并发布站点 | completed | 通过 prepare_site 生成草稿并发布，随后打开发布预览。 |
-| 4 | 把试玩版搬进仓库 web/play 并改为相对路径 | completed | 将 C:\Users\zhaox\Desktop\coldprint\coldprint_web 的 215 个文件复制到仓库 web/play/，排除文件名乱码的 README txt；把 game.js 里 fetch("/api/chat") 改为相对路径以适配子目录部署。 |
+| 4 | 把试玩版搬进仓库 web/play 并改为相对路径 | completed | 将 C:\Users\<user>\Desktop\coldprint\coldprint_web 的 215 个文件复制到仓库 web/play/，排除文件名乱码的 README txt；把 game.js 里 fetch("/api/chat") 改为相对路径以适配子目录部署。 |
 | 5 | 官网试玩入口指向 Pages，移除失效反馈链接 | completed | 官网的试玩按钮改为 GitHub Pages 的 /play/ 地址；旧的 WorkBuddy 链接已下线失效，反馈入口按用户决定先不做，移除指向失效域名的反馈按钮。 |
 | 6 | 推送、等 Pages 部署并验证线上试玩 | completed | 提交并推送到 main，等 Pages 工作流跑完，用 curl 验证 /play/ 与 game.js、cases_data.js、voice mp3 返回 200，再用浏览器实测进入案件。 |
 | 7 | 状态层：时间引擎与物证融解 | completed | newState/migrateState 加 day/day_max/beat/phase/appraise_left/save_v，新增 startCase() 与 applyMelt()，物证扩字段 day/melt_day/melt_note/source/key/chain_tag 与 state held/recorded/lost |

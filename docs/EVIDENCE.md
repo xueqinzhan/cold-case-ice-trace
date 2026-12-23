@@ -58,7 +58,7 @@ python -m unittest discover -s tests -v  # 回归测试全绿证据
 
 ## 6. 已归档的事实部分与边界
 
-`scripts/build_evidence_pack.py` 从真实会话 `.jsonl`、`tasks/*.json` 与 `git log`/`git show --numstat` 生成 11 份归档，**只写可核查事实**（会话行号、时间戳、工具调用名、提交 hash、提交信息原文、diff 规模、测试命令），可重复运行复现：
+`scripts/build_evidence_pack.py` 从真实会话 `.jsonl`、`tasks/*.json` 与 `git log`/`git show --numstat` 生成 11 份事实归档，**只写可核查事实**（会话行号、时间戳、工具调用名、提交 hash、提交信息原文、diff 规模、测试命令），可重复运行复现；另用 `emit_if_absent` 保护 1 份本人撰写的主观复盘，重跑生成器不会覆盖：
 
 ```bash
 python scripts/build_evidence_pack.py   # 默认读本机 Qoder CN 会话；可用 --session/--tasks 指定
@@ -67,10 +67,11 @@ python scripts/build_evidence_pack.py   # 默认读本机 Qoder CN 会话；可�
 | 文件 | 对应 |
 | --- | --- |
 | `A1`—`A8`（各一份） | 八项过程性作业，头部写明关联 Issue、关联提交、5 阶段、脱敏说明 |
+| `A7-retrospective-subjective.md` | A7 主观复盘：决策取舍、失败尝试、人机分工反思与改进项，每条归因附会话行号或提交 hash；本人确认栏留空 |
 | `FIVE-STAGE-MAP.md` | 5 阶段 → 真实证据载体 → 核查命令总表 |
 | `DEPENDENCY-LICENSE-AUDIT.md` | 第三方依赖与 MIT 许可证兼容排查结论 |
 | `PLATFORM-CHECKLIST.md` | Milestone / Issue / PR / 标签的真实平台记录与编号 |
 
 真实平台记录：Milestone `#1`、Issue `#1`—`#8`、PR `#6`（PR 描述串联「对话 → diff → 测试输出 → 提交」）、标签 `v1.0.0-rc1` 与 `v1.0.0`。
 
-**边界不变**：凡涉及主观判断、同伴参与、平台评审的栏目均标注 `[待本人填写]`，包括个人改动解释、同伴试用/盲测反馈、`git restore --worktree` 受控恢复实操、MR ≥2 处实质评审意见、A7 主观复盘与改进、最终归档包。课程标准禁止虚构记录代替实操，请勿用事后补写的叙述替换真实过程产物。
+**边界不变**：A7 主观复盘已按真实会话与提交历史整理成文，但**第 5 节「本人确认与补充」仍留 `[待本人填写]`**，需本人核对归因是否符合当时实际判断；其余涉及同伴参与、平台评审的栏目同样标注 `[待本人填写]`，包括个人改动解释、同伴试用/盲测反馈、`git restore --worktree` 受控恢复实操、MR ≥2 处实质评审意见、最终归档包。课程标准禁止虚构记录代替实操，请勿用事后补写的叙述替换真实过程产物。

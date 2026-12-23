@@ -34,7 +34,7 @@
 - 第 193 行 · 2026-10-20 08:04 · `Bash`：`cd "C:/Users/<user>/Documents/Qoder/2026-10-20/d5031123" && ELECTRON_RUN_AS_NODE=1 "C:/Users/<user>/AppData/Local/Programs/Qoder CN/Qoder CN.exe" --check web/app.js && echo "JS OK" && curl -s -o /dev/null -w "index %{htt`
 - 第 1013 行 · 2026-10-20 08:21 · `Bash`：`cd "C:/Users/<user>/Documents/Qoder/2026-10-20/d5031123" && ELECTRON_RUN_AS_NODE=1 "C:/Users/<user>/AppData/Local/Programs/Qoder CN/Qoder CN.exe" --check web/app.js && echo "JS OK" && grep -c 'coldprint-playtest' web/ind`
 - 第 1275 行 · 2026-10-20 10:04 · `Bash`：`cd "C:/Users/<user>/Documents/Qoder/2026-10-20/d5031123" && ELECTRON_RUN_AS_NODE=1 "C:/Users/<user>/AppData/Local/Programs/Qoder CN/Qoder CN.exe" --check web/app.js && echo "JS OK" && python -c "from html.parser import H`
-- 第 2770 行 · 2026-11-13 20:33 · `Bash`：`cd "C:\Users\zhaox\Documents\Qoder\2026-10-20\d5031123\web\play" && node --check game.js && echo SYNTAX_OK`
+- 第 2770 行 · 2026-11-13 20:33 · `Bash`：`cd "C:\Users\<user>\Documents\Qoder\2026-10-20\d5031123\web\play" && node --check game.js && echo SYNTAX_OK`
 
 ## 4. 首次原子提交（Git 事实）
 

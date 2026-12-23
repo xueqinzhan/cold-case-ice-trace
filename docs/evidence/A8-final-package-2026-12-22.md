@@ -24,7 +24,7 @@
 
 ```
 python -m unittest discover -s tests -v
-→ Ran 11 tests … OK
+→ OK（全绿，用例数随守护用例递增）
 ```
 
 ## 3. 版本标签与工程归档包
@@ -38,7 +38,7 @@ git archive --format=zip --output=cold-case-ice-trace-v1.0.0.zip v1.0.0
 ## 4. 关键工程决策说明（有据可查）
 
 - 5 阶段证据链与 A1—A8 对照：`docs/EVIDENCE.md`
-- 客观复盘数据：`A7-retrospective-objective-data.md`
+- 客观复盘数据：`A7-retrospective-objective-data.md`；主观取舍与反思：`A7-retrospective-subjective.md`
 - 带理由的原子提交：见 A7 第 4 节（提交信息原文）
 
 ## 5. 待本人完成

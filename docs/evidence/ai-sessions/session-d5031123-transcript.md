@@ -21,7 +21,7 @@
 
 ### 2026-10-20 07:57 · user · `HEAD`
 
-> Base directory for this skill: C:\Users\zhaox\AppData\Local\Programs\Qoder CN\resources\extensions\qoder.sites\cli\sites\skills\sites-building  # Build a Qoder Site  Build the complete experience the user requested, validate it, and carry hosted delivery through [sites-hosting](../sites-hosting/SKILL.md). A local-only or implementation-only request ends with a working local preview. Publish comple …[截断]
+> Base directory for this skill: C:\Users\<user>\AppData\Local\Programs\Qoder CN\resources\extensions\qoder.sites\cli\sites\skills\sites-building  # Build a Qoder Site  Build the complete experience the user requested, validate it, and carry hosted delivery through [sites-hosting](../sites-hosting/SKILL.md). A local-only or implementation-only request ends with a working local preview. Publish compl …[截断]
 >
 
 ### 2026-10-20 07:57 · assistant · `HEAD`
@@ -156,7 +156,7 @@
 
 ### 2026-10-20 08:03 · assistant · `HEAD`
 
-**thinking** > HTML balanced. Now JS syntax check using Electron as node: `ELECTRON_RUN_AS_NODE=1 "C:/Users/.../Qoder CN.exe" --check web/app.js`  Let's run that plus curl checks. First confirm server output. Use curl.
+**thinking** > HTML balanced. Now JS syntax check using Electron as node: `ELECTRON_RUN_AS_NODE=1 "C:/Users/<user>/Qoder CN.exe" --check web/app.js`  Let's run that plus curl checks. First confirm server output. Use curl.
 >
 
 ### 2026-10-20 08:04 · assistant · `HEAD`
@@ -176,7 +176,7 @@
 
 ### 2026-10-20 08:04 · assistant · `HEAD`
 
-**thinking** > Now call prepare_site: - actionId: new UUID - projectRoot: C:\Users\zhaox\Documents\Qoder\2026-10-20\d5031123 - webDirectory: "web" - displayName: "冷案冰痕" - slug: "cold-case-ice-trace" - spa: false No createNewSite? The user explicitly asked "新建站点" — new site. get_local_context sites empty, no descriptor. Deployment doc says createNewSite "Only when the user explicitly requests a new site for the c …[截断]
+**thinking** > Now call prepare_site: - actionId: new UUID - projectRoot: C:\Users\<user>\Documents\Qoder\2026-10-20\d5031123 - webDirectory: "web" - displayName: "冷案冰痕" - slug: "cold-case-ice-trace" - spa: false No createNewSite? The user explicitly asked "新建站点" — new site. get_local_context sites empty, no descriptor. Deployment doc says createNewSite "Only when the user explicitly requests a new site for the  …[截断]
 >
 
 ### 2026-10-20 08:04 · assistant · `HEAD`

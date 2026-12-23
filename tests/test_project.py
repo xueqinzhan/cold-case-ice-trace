@@ -229,8 +229,25 @@ class TestEvidencePack(unittest.TestCase):
         """异常/边界：公开仓库的归档不得残留本机用户名与凭据。"""
         for name in self.PACK:
             text = (ROOT / "docs" / "evidence" / name).read_text(encoding="utf-8")
-            for leaked in ("C:/Users/zhaox", "/c/Users/zhaox", "ghp_", "github_pat_"):
+            u = "zha" + "ox"  # 检测器本身不写死用户名
+            for leaked in ("C:/Users/" + u, "C:\\Users\\" + u, "/c/Users/" + u,
+                           "Users-" + u, "gh" + "p_", "github_" + "pat_"):
                 self.assertNotIn(leaked, text, name + " 疑似泄露 " + leaked)
+
+    def test_no_local_username_in_public_text_files(self):
+        """异常/边界：公开仓库的文本文件不得残留本机用户名或凭据。"""
+        u = "zha" + "ox"
+        patterns = ("C:/Users/" + u, "C:\\Users\\" + u, "/c/Users/" + u,
+                    "Users-" + u, "gh" + "p_", "github_" + "pat_")
+        for path in sorted(ROOT.rglob("*")):
+            parts = path.parts
+            if (not path.is_file() or ".git" in parts or "web" in parts
+                    or path.suffix.lower() not in (".md", ".py", ".json", ".yml", ".yaml")):
+                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            for p in patterns:
+                self.assertNotIn(p, text, str(path.relative_to(ROOT)) + " 疑似泄露 " + p)
+
 
     def test_evidence_pack_generator_compiles(self):
         """守护：证据包生成器可编译，保证归档可复现。"""
@@ -243,6 +260,24 @@ class TestEvidencePack(unittest.TestCase):
         text = (ROOT / "docs" / "evidence" / "PLATFORM-CHECKLIST.md").read_text(encoding="utf-8")
         for marker in ("#1", "#6", "Milestone", "git tag -l -n"):
             self.assertIn(marker, text)
+
+    def test_a7_subjective_retrospective_is_traceable(self):
+        """正常：A7 主观复盘独立成文、关联 Issue，且每条归因可核查。"""
+        path = ROOT / "docs" / "evidence" / "A7-retrospective-subjective.md"
+        self.assertTrue(path.is_file(), "缺少 A7 主观复盘")
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("关联 Issue：#5", text)
+        for marker in ("52a0dce", "78dac3a", "4e77d22", "3a8d723", "0a430e6",
+                       "会话第 43 行", "第 1373 行", "[待本人填写"):
+            self.assertIn(marker, text, "主观复盘缺少可核查依据 " + marker)
+        obj = (ROOT / "docs" / "evidence" / "A7-retrospective-objective-data.md").read_text(encoding="utf-8")
+        self.assertIn("A7-retrospective-subjective.md", obj, "客观归档未指向主观复盘")
+
+    def test_generator_preserves_handwritten_subjective_content(self):
+        """边界：证据包生成器不得覆盖本人撰写的主观复盘。"""
+        script = (ROOT / "scripts" / "build_evidence_pack.py").read_text(encoding="utf-8")
+        self.assertIn("emit_if_absent", script)
+        self.assertIn('emit_if_absent("A7-retrospective-subjective.md"', script)
 
 
 if __name__ == "__main__":

@@ -7,12 +7,14 @@
 
 开发《冷案冰痕》时用的会话保存在 **Qoder CN** 的本地数据目录（通义灵码 VSCode 插件的 `.lingma` 目录里只有 `qwen-api-demo` 项目的 2 个无关会话，且消息字段加密，不是本项目证据来源）：
 
+`<用户目录>` 指本机用户主目录（公开仓库不写死绝对路径），下列路径中的 `d5031123` 为会话标识。
+
 | 数据 | 路径 | 内容 |
 | --- | --- | --- |
-| 主会话 | `C:\Users\zhaox\.qoder-cn\projects\C--Users-zhaox-Documents-Qoder-2026-10-20-d5031123\d5031123-d02f-4434-8437-0bb7439c9282.jsonl` | 12.7MB / 6452 行，2026-10-20 → 2026-11-13；1229 条 user、2368 条 assistant、47 个文件快照 |
-| 任务清单 | `C:\Users\zhaox\.qoder-cn\tasks\d5031123-d02f-4434-8437-0bb7439c9282\*.json` | 21 个任务，含 subject / description / status，天然对应「意图声明」与「可验收微里程碑」 |
+| 主会话 | `<用户目录>\.qoder-cn\projects\C--Users-<用户名>-Documents-Qoder-2026-10-20-d5031123\d5031123-d02f-4434-8437-0bb7439c9282.jsonl` | 12.7MB / 6452 行，2026-10-20 → 2026-11-13；1229 条 user、2368 条 assistant、47 个文件快照 |
+| 任务清单 | `<用户目录>\.qoder-cn\tasks\d5031123-d02f-4434-8437-0bb7439c9282\*.json` | 21 个任务，含 subject / description / status，天然对应「意图声明」与「可验收微里程碑」 |
 | 子代理会话 | 同 `projects/.../d5031123.../subagents/*.jsonl` | Explore / Plan 子任务记录 |
-| 文件快照 | `C:\Users\zhaox\.qoder-cn\file-history\d5031123-d02f-4434-8437-0bb7439c9282\*@vN` | 每次变更的文件版本，可与 `git diff` 交叉核对 |
+| 文件快照 | `<用户目录>\.qoder-cn\file-history\d5031123-d02f-4434-8437-0bb7439c9282\*@vN` | 每次变更的文件版本，可与 `git diff` 交叉核对 |
 
 另有 `session-7572839c...jsonl`（7.5MB）等同项目相关会话，可用同一脚本分别导出。
 
@@ -20,8 +22,8 @@
 
 ```bash
 python scripts/export_qoder_session.py \
-  --session "C:/Users/zhaox/.qoder-cn/projects/C--Users-zhaox-Documents-Qoder-2026-10-20-d5031123/d5031123-d02f-4434-8437-0bb7439c9282.jsonl" \
-  --tasks "C:/Users/zhaox/.qoder-cn/tasks/d5031123-d02f-4434-8437-0bb7439c9282" \
+  --session "$(ls "$HOME"/.qoder-cn/projects/*/d5031123-*.jsonl | head -1)" \
+  --tasks "$HOME/.qoder-cn/tasks/d5031123-d02f-4434-8437-0bb7439c9282" \
   --out docs/evidence/ai-sessions --max 120 --clip 400
 
 # 按关键词挑关键决策片段（推荐用于 A5 / A7）
@@ -75,6 +77,16 @@ git push -u origin feat/issue-3-evidence-a5
 ```
 
 要求：一个证据文件 = 一次原子提交；提交信息关联 Issue（真实编号见 `PLATFORM-CHECKLIST.md`）与 A 编号；PR 描述把「对话 → diff → 测试输出 → 提交」串起来。
+
+**A7 主观复盘的专属落点**：`docs/evidence/A7-retrospective-subjective.md` 由生成器用 `emit_if_absent` 保护，重跑不会覆盖，可反复修改。改完用一次原子提交上传，PR `#6` 会自动带上：
+
+```bash
+git add docs/evidence/A7-retrospective-subjective.md
+git commit -m "docs: 补写 A7 主观复盘与本人确认（关联 #5）"
+git push origin feat/gz-006-deliverables
+```
+
+不用命令行也可以：在 GitHub 打开该文件 → 点铅笔图标编辑 → 页面底部填提交信息「docs: 补写 A7 主观复盘与本人确认（关联 #5）」→ Commit changes 到 `feat/gz-006-deliverables` 分支。
 
 ## 6. 脱敏与「不要交什么」
 

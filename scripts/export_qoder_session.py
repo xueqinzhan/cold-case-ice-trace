@@ -36,8 +36,17 @@ REDACTIONS = [
 
 
 def redact(text: str) -> str:
+    text = str(text)
     for pattern, replacement in REDACTIONS:
         text = pattern.sub(replacement, text)
+    # 去掉本机绝对路径中的用户名（公开仓库不留个人目录名）
+    text = re.sub(r"C:/Users/[^/\\\s\"']+", lambda m: "C:/Users/<user>", text)
+    text = re.sub(r"C:\\Users\\[^/\\\s\"']+", lambda m: "C:" + "\\Users\\<user>", text)
+    text = re.sub(r"/c/Users/[^/\\\s\"']+", lambda m: "/c/Users/<user>", text)
+    # Qoder 项目目录名内含用户名（C--Users-<user>-Documents-...），同样脱敏
+    _home = Path.home().name
+    if _home:
+        text = text.replace("Users-" + _home, "Users-<user>")
     return text
 
 
