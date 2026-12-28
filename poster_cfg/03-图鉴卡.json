@@ -1,0 +1,18 @@
+{
+  "layout": "grid",
+  "output_jpg": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/posters/03-图鉴卡-一级保护动物.jpg",
+  "kicker": "国家一级保护动物 · 多宫格图鉴",
+  "title": "六种一级保护动物",
+  "subtitle": "从高山到湿地 · 认识身边的旗舰物种",
+  "cols": 2,
+  "items": [
+    {"no": 1, "name": "雪豹", "desc": "高山岩壁 · 伞护种", "image": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/raw/2.jpg"},
+    {"no": 2, "name": "朱鹮", "desc": "水田湿地 · 1981 年仅存 7 只", "image": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/raw/8.jpg"},
+    {"no": 3, "name": "丹顶鹤", "desc": "东北沼泽繁殖 · 沿海越冬", "image": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/raw/9.jpg"},
+    {"no": 4, "name": "绿孔雀", "desc": "云南河谷林 · 中国原生孔雀", "image": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/raw/10.jpg"},
+    {"no": 5, "name": "中华穿山甲", "desc": "专食蚁类 · 2020 升为一级", "image": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/raw/7.jpg"},
+    {"no": 6, "name": "扬子鳄", "desc": "中国特有鳄 · 极危(CR)", "image": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/raw/11.jpg"}
+  ],
+  "hashtags": "动物图鉴 · 国家一级保护动物",
+  "footer": "照片：iNaturalist CC 授权实拍（详见网站署名清单）· 名录以 2021 调整版为准"
+}

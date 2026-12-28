@@ -1,0 +1,11 @@
+{
+  "layout": "cover",
+  "output_jpg": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/posters/01-封面卡-大熊猫.jpg",
+  "kicker": "国家一级保护动物 · 封面卡",
+  "title_lines": ["大熊猫", "为什么是国宝？"],
+  "hook": "它其实是熊，却几乎只吃竹子",
+  "hint": "它靠什么「握」竹子 → 见第 2 张",
+  "photo": {"image": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/raw/1_cover.jpg", "focus": 0.45},
+  "hashtags": "动物科普 · 国家一级保护动物 · 物种档案",
+  "footer": "照片：iNaturalist CC0 授权实拍 · 名录以 2021 调整版为准"
+}

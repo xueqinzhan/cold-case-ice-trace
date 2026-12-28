@@ -1,0 +1,20 @@
+{
+  "layout": "anatomy",
+  "output_jpg": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/posters/02-解剖卡-大熊猫.jpg",
+  "kicker": "国家一级保护动物 · 内容卡",
+  "title": "大熊猫为什么是「熊」",
+  "subtitle": "物种档案 · 三个关键特征",
+  "photo": {"image": "C:/Users/zhaox/WorkBuddy/2026-12-28-12-36-45/animal-atlas/static/raw/1.jpg", "focus": 0.45, "height": 560},
+  "labels": [
+    {"text": "黑眼圈", "anchor": [0.34, 0.32], "chip": [0.20, 0.20]},
+    {"text": "黑白体色", "anchor": [0.55, 0.62], "chip": [0.78, 0.55]}
+  ],
+  "points": [
+    {"no": 1, "title": "分类是熊科", "desc": "属食肉目熊科，不是猫科或浣熊科"},
+    {"no": 2, "title": "几乎只吃竹", "desc": "高度植食化，前掌有「伪拇指」握竹"},
+    {"no": 3, "title": "旗舰物种", "desc": "保护它连带护住整片山地竹林生态"}
+  ],
+  "note": "野外种群约 1900 只（国家林草局 2021，中国境内）；国家一级保护动物，IUCN 易危(VU)",
+  "hashtags": "#大熊猫 #国家一级保护动物 #物种档案",
+  "footer": "照片：iNaturalist CC0 授权实拍 · 数据以官方最新公开资料为准"
+}
